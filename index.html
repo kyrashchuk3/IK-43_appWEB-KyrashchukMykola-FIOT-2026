@@ -7,7 +7,8 @@
   <title>GadgetMarket — інтернет-магазин електроніки</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;800&family=Roboto+Slab:wght@400;700&display=swap">
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/main.js" defer></script>
 </head>
 <body>
 
@@ -17,7 +18,11 @@
       <img src="images/logo.svg" alt="Логотип GadgetMarket" width="48" height="48">
       <span>GadgetMarket</span>
     </a>
-    <nav>
+    <!-- L3-BURGER-START -->
+    <button class="burger" id="burger" aria-label="Відкрити меню" aria-expanded="false" aria-controls="main-nav">
+      <span></span><span></span><span></span>
+    </button>
+    <nav class="nav" id="main-nav">
       <ul class="menu">
         <li><a href="#catalog">Каталог</a></li>
         <li><a href="#products">Товари</a></li>
@@ -28,6 +33,7 @@
         <li><a href="https://github.com/kyrashchuk3/IK-43_appWEB-KyrashchukMykola-FIOT-2026" target="_blank" rel="noopener">GitHub</a></li>
       </ul>
     </nav>
+    <!-- L3-BURGER-END -->
   </header>
 
   <main>
@@ -42,7 +48,7 @@
     </section>
 
     <!-- ===== ПЕРЕВАГИ (селектори класів) ===== -->
-    <section id="advantages">
+    <section id="advantages" class="reveal">
       <h2>Чому обирають нас</h2>
       <!-- L2-CLASS-START -->
       <div class="features">
@@ -66,7 +72,7 @@
     </section>
 
     <!-- ===== МАРКОВАНИЙ СПИСОК: КАТЕГОРІЇ ===== -->
-    <section id="catalog">
+    <section id="catalog" class="reveal">
       <h2>Каталог товарів</h2>
       <!-- LISTS-START -->
       <h3>Категорії</h3>
@@ -133,7 +139,7 @@
     </section>
 
     <!-- ===== ЗОБРАЖЕННЯ: КАРТКИ ТОВАРІВ ===== -->
-    <section id="products">
+    <section id="products" class="reveal">
       <h2>Популярні товари</h2>
       <!-- IMAGES-START -->
       <div class="cards">
@@ -158,9 +164,10 @@
     </section>
 
     <!-- ===== ТАБЛИЦЯ ===== -->
-    <section id="prices">
+    <section id="prices" class="reveal">
       <h2>Порівняння товарів</h2>
       <!-- TABLE-START -->
+      <div class="table-wrap">
       <table class="price-table" border="1" cellpadding="8" cellspacing="0">
         <caption>Таблиця 1. Характеристики та ціни популярних товарів</caption>
         <thead>
@@ -210,6 +217,7 @@
           </tr>
         </tfoot>
       </table>
+      </div>
       <!-- TABLE-END -->
     </section>
 
@@ -222,7 +230,7 @@
     <!-- L2-PROMO-END -->
 
     <!-- ===== ФОРМА ===== -->
-    <section id="feedback">
+    <section id="feedback" class="reveal">
       <h2>Зворотний зв'язок</h2>
       <!-- FORM-START -->
       <form action="#" method="post" class="form">
