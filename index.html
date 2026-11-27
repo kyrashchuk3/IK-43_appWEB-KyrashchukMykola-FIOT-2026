@@ -5,6 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="GadgetMarket — інтернет-магазин електроніки та гаджетів">
   <title>GadgetMarket — інтернет-магазин електроніки</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;800&family=Roboto+Slab:wght@400;700&display=swap">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -23,16 +25,44 @@
         <li><a href="#order">Як замовити</a></li>
         <li><a href="#feedback">Зворотний зв'язок</a></li>
         <li><a href="about.html" title="Опис предметної галузі та бізнес-логіки">Про проєкт</a></li>
+        <li><a href="https://github.com/kyrashchuk3/IK-43_appWEB-KyrashchukMykola-FIOT-2026" target="_blank" rel="noopener">GitHub</a></li>
       </ul>
     </nav>
   </header>
 
   <main>
-    <h1>Інтернет-магазин електроніки GadgetMarket</h1>
+    <!-- L2-ID-START -->
+    <h1 id="page-title">Інтернет-магазин електроніки GadgetMarket</h1>
+    <p class="lead">Смартфони, ноутбуки, аудіо та аксесуари з офіційною гарантією і доставкою по всій Україні.</p>
+    <!-- L2-ID-END -->
 
     <!-- ===== ЗОБРАЖЕННЯ: БАНЕР ===== -->
     <section class="hero">
       <img src="images/banner.svg" alt="Банер акції: знижка 20% на гаджети" width="900" height="260">
+    </section>
+
+    <!-- ===== ПЕРЕВАГИ (селектори класів) ===== -->
+    <section id="advantages">
+      <h2>Чому обирають нас</h2>
+      <!-- L2-CLASS-START -->
+      <div class="features">
+        <article class="feature">
+          <span class="badge">🚚</span>
+          <h3 class="feature-title">Швидка доставка</h3>
+          <p class="feature-text">Відправка в день замовлення, доставка за <span class="accent">1–2 дні</span>.</p>
+        </article>
+        <article class="feature feature--hot">
+          <span class="badge">🔥</span>
+          <h3 class="feature-title">Знижки до −20%</h3>
+          <p class="feature-text">Чорна п'ятниця триває до <span class="accent">30 листопада</span>.</p>
+        </article>
+        <article class="feature">
+          <span class="badge">🛡️</span>
+          <h3 class="feature-title">Гарантія</h3>
+          <p class="feature-text">Офіційна гарантія виробника від <span class="accent">12 місяців</span>.</p>
+        </article>
+      </div>
+      <!-- L2-CLASS-END -->
     </section>
 
     <!-- ===== МАРКОВАНИЙ СПИСОК: КАТЕГОРІЇ ===== -->
@@ -68,6 +98,29 @@
         <li>Укрпошта (2–5 днів)</li>
         <li>Самовивіз з магазину (у день замовлення)</li>
       </ol>
+
+      <h3>Структура каталогу (багаторівневий список)</h3>
+      <!-- L2-MLIST-START -->
+      <ol class="tree">
+        <li>Комп'ютери
+          <ol>
+            <li>Ноутбуки
+              <ol>
+                <li>Ультрабуки</li>
+                <li>Ігрові</li>
+              </ol>
+            </li>
+            <li>Монітори</li>
+          </ol>
+        </li>
+        <li>Мобільні пристрої
+          <ol>
+            <li>Смартфони</li>
+            <li>Планшети</li>
+          </ol>
+        </li>
+      </ol>
+      <!-- L2-MLIST-END -->
 
       <h3>Терміни</h3>
       <dl>
@@ -108,7 +161,7 @@
     <section id="prices">
       <h2>Порівняння товарів</h2>
       <!-- TABLE-START -->
-      <table border="1" cellpadding="8" cellspacing="0">
+      <table class="price-table" border="1" cellpadding="8" cellspacing="0">
         <caption>Таблиця 1. Характеристики та ціни популярних товарів</caption>
         <thead>
           <tr>
@@ -127,28 +180,28 @@
             <td rowspan="2">Смартфони</td>
             <td>Nova X</td>
             <td align="right">14 999</td>
-            <td align="right">12 999</td>
-            <td>Є в наявності</td>
+            <td align="right" class="sale">12 999</td>
+            <td class="status status--ok">Є в наявності</td>
           </tr>
           <tr>
             <td>Nova Lite</td>
             <td align="right">8 499</td>
-            <td align="right">7 299</td>
-            <td>Закінчується</td>
+            <td align="right" class="sale">7 299</td>
+            <td class="status status--low">Закінчується</td>
           </tr>
           <tr>
             <td>Ноутбуки</td>
             <td>AirBook 14</td>
             <td align="right">36 999</td>
-            <td align="right">32 499</td>
-            <td>Є в наявності</td>
+            <td align="right" class="sale">32 499</td>
+            <td class="status status--ok">Є в наявності</td>
           </tr>
           <tr>
             <td>Аудіо</td>
             <td>SoundMax</td>
             <td align="right">3 299</td>
-            <td align="right">2 799</td>
-            <td>Під замовлення</td>
+            <td align="right" class="sale">2 799</td>
+            <td class="status status--order">Під замовлення</td>
           </tr>
         </tbody>
         <tfoot>
@@ -159,6 +212,14 @@
       </table>
       <!-- TABLE-END -->
     </section>
+
+    <!-- ===== АКЦІЯ (селектор ідентифікатора) ===== -->
+    <!-- L2-PROMO-START -->
+    <aside id="promo">
+      <p id="promo-title">Промокод <strong>FIOT2026</strong></p>
+      <p>Додаткова знижка 5% на перше замовлення</p>
+    </aside>
+    <!-- L2-PROMO-END -->
 
     <!-- ===== ФОРМА ===== -->
     <section id="feedback">
