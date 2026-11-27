@@ -9,6 +9,7 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;800&family=Roboto+Slab:wght@400;700&display=swap">
   <link rel="stylesheet" href="css/style.css">
   <script src="js/main.js" defer></script>
+  <script src="js/auth.js" defer></script>
 </head>
 <body>
 
@@ -18,6 +19,9 @@
       <img src="images/logo.svg" alt="Логотип GadgetMarket" width="48" height="48">
       <span>GadgetMarket</span>
     </a>
+    <!-- L4-AUTHBTN-START -->
+    <button class="login-btn" id="login-open" type="button">👤 Увійти</button>
+    <!-- L4-AUTHBTN-END -->
     <!-- L3-BURGER-START -->
     <button class="burger" id="burger" aria-label="Відкрити меню" aria-expanded="false" aria-controls="main-nav">
       <span></span><span></span><span></span>
@@ -269,6 +273,33 @@
       <!-- FORM-END -->
     </section>
   </main>
+
+  <!-- ===== ВІКНО АВТОРИЗАЦІЇ (ЛР №4, завдання 10) ===== -->
+  <!-- L4-AUTH-START -->
+  <div class="modal" id="auth-modal" hidden>
+    <div class="modal-backdrop" data-close></div>
+    <form class="modal-box" id="auth-form" novalidate aria-labelledby="auth-title">
+      <button type="button" class="modal-close" data-close aria-label="Закрити">×</button>
+      <h2 id="auth-title">Вхід до кабінету</h2>
+
+      <label for="auth-email">E-mail *</label>
+      <input type="email" id="auth-email" name="email" placeholder="you@example.com" autocomplete="email">
+      <small class="error" data-for="auth-email"></small>
+
+      <label for="auth-pass">Пароль *</label>
+      <div class="pass-wrap">
+        <input type="password" id="auth-pass" name="password" placeholder="Мінімум 8 символів" autocomplete="current-password">
+        <button type="button" class="pass-toggle" id="pass-toggle" aria-label="Показати пароль">👁</button>
+      </div>
+      <small class="error" data-for="auth-pass"></small>
+
+      <label class="remember"><input type="checkbox" id="auth-remember"> Запам'ятати мене</label>
+
+      <button type="submit" class="auth-submit">Увійти</button>
+      <p class="auth-result" id="auth-result" role="status"></p>
+    </form>
+  </div>
+  <!-- L4-AUTH-END -->
 
   <!-- ===== ПІДВАЛ ===== -->
   <footer class="footer">
