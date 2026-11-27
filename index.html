@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="GadgetMarket — інтернет-магазин електроніки та гаджетів">
+  <title>GadgetMarket — інтернет-магазин електроніки</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ===== ШАПКА САЙТУ ===== -->
+  <header class="header">
+    <a href="index.html" class="logo">
+      <img src="images/logo.svg" alt="Логотип GadgetMarket" width="48" height="48">
+      <span>GadgetMarket</span>
+    </a>
+    <nav>
+      <ul class="menu">
+        <li><a href="#catalog">Каталог</a></li>
+        <li><a href="#products">Товари</a></li>
+        <li><a href="#prices">Ціни</a></li>
+        <li><a href="#order">Як замовити</a></li>
+        <li><a href="#feedback">Зворотний зв'язок</a></li>
+        <li><a href="about.html" title="Опис предметної галузі та бізнес-логіки">Про проєкт</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <h1>Інтернет-магазин електроніки GadgetMarket</h1>
+
+    <!-- ===== ЗОБРАЖЕННЯ: БАНЕР ===== -->
+    <section class="hero">
+      <img src="images/banner.svg" alt="Банер акції: знижка 20% на гаджети" width="900" height="260">
+    </section>
+
+    <!-- ===== МАРКОВАНИЙ СПИСОК: КАТЕГОРІЇ ===== -->
+    <section id="catalog">
+      <h2>Каталог товарів</h2>
+      <!-- LISTS-START -->
+      <h3>Категорії</h3>
+      <ul type="disc">
+        <li>Смартфони
+          <ul type="circle">
+            <li>Android</li>
+            <li>iOS</li>
+          </ul>
+        </li>
+        <li>Ноутбуки</li>
+        <li>Навушники та аудіо</li>
+        <li>Розумні годинники</li>
+        <li>Аксесуари</li>
+      </ul>
+
+      <h3>Як зробити замовлення</h3>
+      <ol type="1" start="1" id="order">
+        <li>Оберіть товар у каталозі.</li>
+        <li>Натисніть «Додати в кошик».</li>
+        <li>Перейдіть у кошик і перевірте замовлення.</li>
+        <li>Заповніть дані доставки та оберіть спосіб оплати.</li>
+        <li>Підтвердіть замовлення — менеджер зв'яжеться з вами.</li>
+      </ol>
+
+      <h3>Способи доставки</h3>
+      <ol type="A">
+        <li>Нова пошта (1–2 дні)</li>
+        <li>Укрпошта (2–5 днів)</li>
+        <li>Самовивіз з магазину (у день замовлення)</li>
+      </ol>
+
+      <h3>Терміни</h3>
+      <dl>
+        <dt>Гарантія</dt>
+        <dd>Офіційна гарантія виробника від 12 місяців.</dd>
+        <dt>Повернення</dt>
+        <dd>Протягом 14 днів без пояснення причин.</dd>
+      </dl>
+      <!-- LISTS-END -->
+    </section>
+
+    <!-- ===== ЗОБРАЖЕННЯ: КАРТКИ ТОВАРІВ ===== -->
+    <section id="products">
+      <h2>Популярні товари</h2>
+      <!-- IMAGES-START -->
+      <div class="cards">
+        <figure class="card">
+          <img src="images/phone.svg" alt="Смартфон Nova X" title="Смартфон Nova X" width="200" height="160" loading="lazy">
+          <figcaption>Смартфон Nova X<br>12 999 грн</figcaption>
+        </figure>
+        <figure class="card">
+          <img src="images/laptop.svg" alt="Ноутбук AirBook 14" title="Ноутбук AirBook 14" width="200" height="160" loading="lazy">
+          <figcaption>Ноутбук AirBook 14<br>32 499 грн</figcaption>
+        </figure>
+        <figure class="card">
+          <img src="images/headphones.svg" alt="Навушники SoundMax" title="Навушники SoundMax" width="200" height="160" loading="lazy">
+          <figcaption>Навушники SoundMax<br>2 799 грн</figcaption>
+        </figure>
+        <figure class="card">
+          <img src="images/watch.svg" alt="Розумний годинник FitTime" title="Розумний годинник FitTime" width="200" height="160" loading="lazy">
+          <figcaption>Годинник FitTime<br>4 599 грн</figcaption>
+        </figure>
+      </div>
+      <!-- IMAGES-END -->
+    </section>
+
+    <!-- ===== ТАБЛИЦЯ ===== -->
+    <section id="prices">
+      <h2>Порівняння товарів</h2>
+      <!-- TABLE-START -->
+      <table border="1" cellpadding="8" cellspacing="0">
+        <caption>Таблиця 1. Характеристики та ціни популярних товарів</caption>
+        <thead>
+          <tr>
+            <th rowspan="2">Категорія</th>
+            <th rowspan="2">Товар</th>
+            <th colspan="2">Ціна, грн</th>
+            <th rowspan="2">Наявність</th>
+          </tr>
+          <tr>
+            <th>Звичайна</th>
+            <th>Зі знижкою</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td rowspan="2">Смартфони</td>
+            <td>Nova X</td>
+            <td align="right">14 999</td>
+            <td align="right">12 999</td>
+            <td>Є в наявності</td>
+          </tr>
+          <tr>
+            <td>Nova Lite</td>
+            <td align="right">8 499</td>
+            <td align="right">7 299</td>
+            <td>Закінчується</td>
+          </tr>
+          <tr>
+            <td>Ноутбуки</td>
+            <td>AirBook 14</td>
+            <td align="right">36 999</td>
+            <td align="right">32 499</td>
+            <td>Є в наявності</td>
+          </tr>
+          <tr>
+            <td>Аудіо</td>
+            <td>SoundMax</td>
+            <td align="right">3 299</td>
+            <td align="right">2 799</td>
+            <td>Під замовлення</td>
+          </tr>
+        </tbody>
+        <tfoot>
+          <tr>
+            <td colspan="5">* Ціни дійсні до 30.11.2026</td>
+          </tr>
+        </tfoot>
+      </table>
+      <!-- TABLE-END -->
+    </section>
+
+    <!-- ===== ФОРМА ===== -->
+    <section id="feedback">
+      <h2>Зворотний зв'язок</h2>
+      <!-- FORM-START -->
+      <form action="#" method="post" class="form">
+        <fieldset>
+          <legend>Залиште заявку</legend>
+
+          <label for="name">Ім'я:</label>
+          <input type="text" id="name" name="name" placeholder="Ваше ім'я" required>
+
+          <label for="email">E-mail:</label>
+          <input type="email" id="email" name="email" placeholder="example@mail.com" required>
+
+          <label for="phone">Телефон:</label>
+          <input type="tel" id="phone" name="phone" placeholder="+380XXXXXXXXX">
+
+          <label for="topic">Тема звернення:</label>
+          <select id="topic" name="topic">
+            <option value="order">Питання щодо замовлення</option>
+            <option value="product">Консультація по товару</option>
+            <option value="return">Повернення / обмін</option>
+          </select>
+
+          <p>Спосіб зв'язку:</p>
+          <label><input type="radio" name="contact" value="phone" checked> Телефон</label>
+          <label><input type="radio" name="contact" value="email"> E-mail</label>
+
+          <label for="message">Повідомлення:</label>
+          <textarea id="message" name="message" rows="4" placeholder="Ваше питання"></textarea>
+
+          <label><input type="checkbox" name="news" value="yes"> Підписатися на розсилку знижок</label>
+
+          <button type="submit">Надіслати</button>
+          <button type="reset">Очистити</button>
+        </fieldset>
+      </form>
+      <!-- FORM-END -->
+    </section>
+  </main>
+
+  <!-- ===== ПІДВАЛ ===== -->
+  <footer class="footer">
+    <p>&copy; 2026 GadgetMarket. Навчальний проєкт з дисципліни «WEB-орієнтовані технології. Frontend розробки».</p>
+    <p>
+      <a href="about.html">Опис предметної галузі та бізнес-логіки</a> |
+      <a href="mailto:info@gadgetmarket.ua">info@gadgetmarket.ua</a> |
+      <a href="https://github.com/" target="_blank" rel="noopener">GitHub</a>
+    </p>
+  </footer>
+
+</body>
+</html>
