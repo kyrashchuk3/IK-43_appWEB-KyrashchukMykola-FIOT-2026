@@ -10,6 +10,9 @@
   <link rel="stylesheet" href="css/style.css">
   <script src="js/main.js" defer></script>
   <script src="js/auth.js" defer></script>
+  <script src="js/products.js" defer></script>
+  <script src="js/cart.js" defer></script>
+  <script src="js/catalog.js" defer></script>
 </head>
 <body>
 
@@ -22,6 +25,9 @@
     <!-- L4-AUTHBTN-START -->
     <button class="login-btn" id="login-open" type="button">👤 Увійти</button>
     <!-- L4-AUTHBTN-END -->
+    <!-- L7-CARTBTN-START -->
+    <button class="cart-btn" id="cart-open" type="button" aria-label="Відкрити кошик">🛒 <span class="cart-count" id="cart-count">0</span></button>
+    <!-- L7-CARTBTN-END -->
     <!-- L3-BURGER-START -->
     <button class="burger" id="burger" aria-label="Відкрити меню" aria-expanded="false" aria-controls="main-nav">
       <span></span><span></span><span></span>
@@ -145,26 +151,51 @@
     <!-- ===== ЗОБРАЖЕННЯ: КАРТКИ ТОВАРІВ ===== -->
     <section id="products" class="reveal">
       <h2>Популярні товари</h2>
-      <!-- IMAGES-START -->
+      <p class="hint">Натисніть на товар, щоб переглянути опис (ЛР №6: делегування подій), або додайте його в кошик (ЛР №7).</p>
+      <!-- L6-CARDS-START -->
       <div class="cards">
-        <figure class="card">
+        <figure class="card" data-id="nova-x">
           <img src="images/phone.svg" alt="Смартфон Nova X" title="Смартфон Nova X" width="200" height="160" loading="lazy">
           <figcaption>Смартфон Nova X<br>12 999 грн</figcaption>
+          <button class="card-add" type="button" data-add>🛒 У кошик</button>
         </figure>
-        <figure class="card">
+        <figure class="card" data-id="airbook-14">
           <img src="images/laptop.svg" alt="Ноутбук AirBook 14" title="Ноутбук AirBook 14" width="200" height="160" loading="lazy">
           <figcaption>Ноутбук AirBook 14<br>32 499 грн</figcaption>
+          <button class="card-add" type="button" data-add>🛒 У кошик</button>
         </figure>
-        <figure class="card">
+        <figure class="card" data-id="soundmax">
           <img src="images/headphones.svg" alt="Навушники SoundMax" title="Навушники SoundMax" width="200" height="160" loading="lazy">
           <figcaption>Навушники SoundMax<br>2 799 грн</figcaption>
+          <button class="card-add" type="button" data-add>🛒 У кошик</button>
         </figure>
-        <figure class="card">
+        <figure class="card" data-id="fittime">
           <img src="images/watch.svg" alt="Розумний годинник FitTime" title="Розумний годинник FitTime" width="200" height="160" loading="lazy">
           <figcaption>Годинник FitTime<br>4 599 грн</figcaption>
+          <button class="card-add" type="button" data-add>🛒 У кошик</button>
+        </figure>
+        <figure class="card" data-id="tab-s">
+          <img src="images/tablet.svg" alt="Планшет Tab S11" title="Планшет Tab S11" width="200" height="160" loading="lazy">
+          <figcaption>Планшет Tab S11<br>15 499 грн</figcaption>
+          <button class="card-add" type="button" data-add>🛒 У кошик</button>
+        </figure>
+        <figure class="card" data-id="snap-cam">
+          <img src="images/camera.svg" alt="Камера SnapCam Z" title="Камера SnapCam Z" width="200" height="160" loading="lazy">
+          <figcaption>Камера SnapCam Z<br>21 999 грн</figcaption>
+          <button class="card-add" type="button" data-add>🛒 У кошик</button>
+        </figure>
+        <figure class="card" data-id="boom-go">
+          <img src="images/speaker.svg" alt="Колонка BoomGo" title="Колонка BoomGo" width="200" height="160" loading="lazy">
+          <figcaption>Колонка BoomGo<br>1 899 грн</figcaption>
+          <button class="card-add" type="button" data-add>🛒 У кошик</button>
+        </figure>
+        <figure class="card" data-id="volt-20">
+          <img src="images/powerbank.svg" alt="Павербанк Volt 20" title="Павербанк Volt 20" width="200" height="160" loading="lazy">
+          <figcaption>Павербанк Volt 20<br>1 299 грн</figcaption>
+          <button class="card-add" type="button" data-add>🛒 У кошик</button>
         </figure>
       </div>
-      <!-- IMAGES-END -->
+      <!-- L6-CARDS-END -->
     </section>
 
     <!-- ===== ТАБЛИЦЯ ===== -->
@@ -300,6 +331,36 @@
     </form>
   </div>
   <!-- L4-AUTH-END -->
+
+  <!-- ===== ОПИС ТОВАРУ (ЛР №6, делегування подій) ===== -->
+  <!-- L6-MODAL-START -->
+  <div class="modal" id="product-modal" hidden>
+    <div class="modal-backdrop" data-close></div>
+    <div class="modal-box product-box" role="dialog" aria-modal="true" aria-labelledby="product-title">
+      <button type="button" class="modal-close" data-close aria-label="Закрити">×</button>
+      <div class="product-body"></div>
+    </div>
+  </div>
+  <!-- L6-MODAL-END -->
+
+  <!-- ===== КОШИК З ПАГІНАЦІЄЮ (ЛР №7) ===== -->
+  <!-- L7-CART-START -->
+  <div class="modal" id="cart-modal" hidden>
+    <div class="modal-backdrop" data-close></div>
+    <div class="modal-box cart-box" role="dialog" aria-modal="true" aria-labelledby="cart-title">
+      <button type="button" class="modal-close" data-close aria-label="Закрити">×</button>
+      <h2 id="cart-title">🛒 Кошик</h2>
+      <ul class="cart-list" id="cart-list"></ul>
+      <nav class="cart-pager" id="cart-pager" aria-label="Сторінки кошика"></nav>
+      <p class="cart-total-row">Разом: <b id="cart-total">0 грн</b></p>
+      <div class="cart-actions">
+        <button type="button" class="cart-clear" id="cart-clear">Очистити</button>
+        <button type="button" class="auth-submit" id="cart-checkout">Оформити замовлення</button>
+      </div>
+    </div>
+  </div>
+  <div class="cart-toast" id="cart-toast" role="status"></div>
+  <!-- L7-CART-END -->
 
   <!-- ===== ПІДВАЛ ===== -->
   <footer class="footer">
